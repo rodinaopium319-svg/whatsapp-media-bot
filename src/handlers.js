@@ -87,7 +87,7 @@ export const handlers = {
     const u = new URL('https://www.googleapis.com/customsearch/v1');
     u.search = new URLSearchParams({ key, cx, q: args, searchType: 'image', num: '3', safe: 'active' });
     const res = await fetch(u);
-    if (!res.ok) return { text: `جوجل رجع خطأ (${res.status}).` };
+    if (!res.ok) { console.error('[google]', res.status); return { text: 'بحث جوجل فشل، راجع المفاتيح في .env.' }; }
     const items = (await res.json()).items || [];
     if (!items.length) return { text: 'مفيش نتائج.' };
     for (const it of items) {
