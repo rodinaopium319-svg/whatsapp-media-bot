@@ -3,6 +3,7 @@ import pino from 'pino';
 import makeWASocket, { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, Browsers } from '@whiskeysockets/baileys';
 import { parseMessage } from './parser.js';
 import { handlers } from './handlers.js';
+import { UserError } from './media.js';
 
 
 // تحميل .env بسيط من غير مكتبات
@@ -69,8 +70,9 @@ async function start() {
         const out = await h({ user, args: parsed.args, sock, jid, msg });
         if (out?.text) await sock.sendMessage(jid, { text: out.text }, { quoted: msg });
       } catch (e) {
-        console.error('خطأ:', e.message);
-        try { await sock.sendMessage(msg.key.remoteJid, { text: `حصل خطأ: ${e.message}` }, { quoted: msg }); } catch {}
+        console.error('خطأ:', e);
+        const text = e instanceof UserError ? e.message : 'حصل خطأ، جرب تاني بعد شوية.';
+        try { await sock.sendMessage(msg.key.remoteJid, { text }, { quoted: msg }); } catch {}
       }
     }
   });
