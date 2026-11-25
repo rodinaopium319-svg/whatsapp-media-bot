@@ -1,2 +1,9 @@
 # whatsapp-media-bot
-Arabic-command WhatsApp bot: download/search media from Instagram, TikTok, YouTube, Google, Pinterest, Spotify + group call audio playback (planning)
+
+بوت واتساب بأوامر عربي (Baileys) لتنزيل/بحث وسائط. الأوامر: نقطة + اسم + طلب، مثال `.يوت اغنية محمد رمضان نمبر وان`، والأسماء تتغير لكل مستخدم (SQLite).
+
+- الخطة: [PLAN.md](PLAN.md)
+- التشغيل على أندرويد/Termux: [SETUP.md](SETUP.md)
+- الفحص: `npm run check`
+
+الحالة: النسخة الأولى. يوتيوب/بنترست/جوجل شغالين من ناحية الكود، إنستا/تيك/سبوتيفاي مؤجلين. الكول الجماعي مش داخل في النسخة دي.
