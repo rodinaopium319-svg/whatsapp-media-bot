@@ -3,3 +3,5 @@ auth/
 data/
 tmp/
 .env
+cookies.txt
+*.cookies
